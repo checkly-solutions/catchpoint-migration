@@ -1,0 +1,43 @@
+{
+  "name": "catchpoint-migration",
+  "version": "0.1.0",
+  "description": "Export Catchpoint synthetic tests, nodes, contacts, and alert groups and convert them to deploy-ready Checkly CLI TypeScript constructs.",
+  "type": "module",
+  "main": "src/01-initial-catchpoint-export.ts",
+  "scripts": {
+    "export": "node --import jiti/register src/01-initial-catchpoint-export.ts",
+    "convert:api": "node --import jiti/register src/02-convert-catchpoint-api-to-json.ts",
+    "filter": "node --import jiti/register src/03-filter-from-api-json.ts",
+    "generate:web": "node --import jiti/register src/04-generate-web-and-api-constructs.ts",
+    "generate:dns": "node --import jiti/register src/04b-generate-dns-monitor-constructs.ts",
+    "generate:ping": "node --import jiti/register src/04c-generate-icmp-monitor-constructs.ts",
+    "generate:traceroute": "node --import jiti/register src/04d-generate-traceroute-monitor-constructs.ts",
+    "generate:ssl": "node --import jiti/register src/04e-generate-ssl-monitor-constructs.ts",
+    "generate:transaction": "node --import jiti/register src/04f-generate-transaction-browser-check-constructs.ts",
+    "generate:mobile": "node --import jiti/register src/04g-generate-mobile-browser-check-constructs.ts",
+    "generate:alerts": "node --import jiti/register src/09-generate-alert-channels.ts",
+    "generate:report": "node --import jiti/register src/10-generate-migration-report.ts",
+    "migrate:api": "npm run convert:api && npm run generate:web && npm run generate:dns && npm run generate:ping && npm run generate:traceroute && npm run generate:ssl && npm run generate:transaction && npm run generate:mobile",
+    "migrate:all": "npm run export && npm run filter && npm run migrate:api && npm run generate:alerts && npm run generate:report"
+  },
+  "keywords": [
+    "catchpoint",
+    "checkly",
+    "synthetics",
+    "migration",
+    "monitoring"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "checkly": "^8.15.0",
+    "jiti": "^2.6.1",
+    "typescript": "^5.9.3"
+  }
+}
